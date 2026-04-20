@@ -143,6 +143,10 @@ type Message = {
   resolvedLabel?: string;
 };
 
+// Extra pause applied before every AI response so it feels like the
+// assistant is actually "thinking" rather than replying instantly.
+const THINKING_DELAY_MS = 3000;
+
 const suggestedReplies = [
   "I can't attend today's sessions",
   'I need to take the morning off tomorrow',
@@ -293,51 +297,51 @@ const flows: Record<string, FlowStep[]> = {
         '✅ Got it — your handover will be attached to the request.\n\n📩 Forwarding to available alternate physicians...',
     },
     {
-      delay: 2000,
+      delay: 2800,
       content:
         "✅ Request has been sent to alternate physicians.\n\n⏳ Your leave is now in **PENDING** status — it will remain pending until a physician accepts each session. I'll notify you the moment a response comes in.",
     },
     // — Morning Rounds —
     {
-      delay: 3400,
+      delay: 5200,
       content:
         '🤖 System has forwarded the **Morning Rounds** request to alternate physician **Dr. Park**. Awaiting response...',
     },
     {
-      delay: 5000,
+      delay: 9800,
       content:
         '🔔 **Dr. Park has accepted** the request!\n\n✅ Morning Rounds (8:00 – 10:00 AM) is now **approved**.',
     },
     // — Afternoon Clinic —
     {
-      delay: 6200,
+      delay: 12400,
       content:
         '🤖 System has forwarded the **Afternoon Clinic** request to alternate physician **Dr. Kim**. Awaiting response...',
     },
     {
-      delay: 7800,
+      delay: 17000,
       content:
         '🔔 **Dr. Kim has accepted** the request!\n\n✅ Afternoon Clinic (1:00 – 3:00 PM) is now **approved**.',
     },
     // — Evening Consult —
     {
-      delay: 9000,
+      delay: 19600,
       content:
         '🤖 System has forwarded the **Evening Consult** request to alternate physician **Dr. Davis**. Awaiting response...',
     },
     {
-      delay: 10600,
+      delay: 24200,
       content:
         '🔔 **Dr. Davis has accepted** the request!\n\n✅ Evening Consult (4:00 – 5:00 PM) is now **approved**.',
     },
     // — Final summary —
     {
-      delay: 11700,
+      delay: 26800,
       content:
         "🎉 **All 3 sessions are approved!** Your leave is fully confirmed, Dr. Chen.\n\n📋 Schedule auto-updated\n📩 Patients notified of physician change\n🛌 Enjoy your day off!",
     },
     {
-      delay: 12900,
+      delay: 29400,
       content: ({ reason }) => reasonClosing(reason),
     },
   ],
@@ -446,27 +450,27 @@ const flows: Record<string, FlowStep[]> = {
         '✅ Got it — your handover will be attached to the request.\n\n📩 Forwarding to an available alternate physician...',
     },
     {
-      delay: 2000,
+      delay: 2800,
       content:
         "✅ Request has been sent to an alternate physician.\n\n⏳ Your leave is now in **PENDING** status — it will remain pending until a physician accepts. I'll notify you the moment a response comes in.",
     },
     {
-      delay: 3400,
+      delay: 5200,
       content:
         '🤖 System has forwarded the **Morning Rounds** request to alternate physician **Dr. Park**. Awaiting response...',
     },
     {
-      delay: 5000,
+      delay: 9800,
       content:
         '🔔 **Dr. Park has accepted** the request!\n\n✅ Morning Rounds (8:00 – 10:00 AM) is now **approved**.',
     },
     {
-      delay: 6200,
+      delay: 12400,
       content:
         '🎉 All done, Dr. Chen! Your morning is blocked and Dr. Park will cover Morning Rounds.\n\n📋 Schedule auto-updated\n📩 Patients notified',
     },
     {
-      delay: 7400,
+      delay: 14800,
       content: ({ reason }) => reasonClosing(reason),
     },
   ],
@@ -574,44 +578,44 @@ const flows: Record<string, FlowStep[]> = {
         '✅ Got it — your handover will be attached to the request.\n\n📩 Forwarding to available alternate physicians...',
     },
     {
-      delay: 2000,
+      delay: 2800,
       content:
         "✅ Request has been sent to alternate physicians.\n\n⏳ Your leave is now in **PENDING** status — it will remain pending until a physician accepts each session. I'll notify you the moment a response comes in.",
     },
     // — Afternoon Clinic —
     {
-      delay: 3400,
+      delay: 5200,
       content:
         '🤖 System has forwarded the **Afternoon Clinic** request to alternate physician **Dr. Kim**. Awaiting response...',
     },
     {
-      delay: 5000,
+      delay: 9800,
       content:
         '🔔 **Dr. Kim has accepted** the request!\n\n✅ Afternoon Clinic (1:00 – 3:00 PM) is now **approved**.',
     },
     // — Evening Consult —
     {
-      delay: 6200,
+      delay: 12400,
       content:
         '🤖 System has forwarded the **Evening Consult** request to alternate physician **Dr. Davis**. Awaiting response...',
     },
     {
-      delay: 7800,
+      delay: 17000,
       content:
         '🔔 **Dr. Davis has accepted** the request!\n\n✅ Evening Consult (4:00 – 5:00 PM) is now **approved**.',
     },
     {
-      delay: 8900,
+      delay: 19600,
       content:
         '🎉 **Both afternoon sessions are approved!** Your afternoon is fully covered, Dr. Chen.\n\n📋 Schedule auto-updated\n📩 Patients notified',
     },
     {
-      delay: 9900,
+      delay: 22000,
       content:
         '✅ Your **afternoon leave request has been accepted**. Enjoy your time off, Dr. Chen!',
     },
     {
-      delay: 11000,
+      delay: 24400,
       content: ({ reason }) => reasonClosing(reason),
     },
   ],
@@ -723,41 +727,41 @@ const flows: Record<string, FlowStep[]> = {
         '✅ Got it — your handover will be attached to the request.\n\n📨 Submitting your 2-day leave request to **Admin Morgan**...',
     },
     {
-      delay: 2100,
+      delay: 3100,
       content:
         "📩 **Alternate physicians** across both days have been **notified**. Once their responses come in, Admin Morgan will approve your leave request.",
     },
     {
-      delay: 3400,
+      delay: 5400,
       content:
         "⏳ Your request is now in **PENDING** status — I'll notify you as each physician accepts.",
     },
     // Day 1 — summarized acceptance
     {
-      delay: 5100,
+      delay: 10100,
       content:
         '🔔 **Day 1** — All 3 sessions accepted:\n• Morning Rounds → **Dr. Park** ✅\n• Afternoon Clinic → **Dr. Kim** ✅\n• Evening Consult → **Dr. Davis** ✅',
     },
     // Day 2 — summarized acceptance
     {
-      delay: 6900,
+      delay: 14900,
       content:
         '🔔 **Day 2** — Both sessions accepted:\n• Morning Rounds → **Dr. Nguyen** ✅\n• Afternoon Clinic → **Dr. Osei** ✅',
     },
     // Admin approval triggered by successful coverage
     {
-      delay: 8200,
+      delay: 18200,
       content:
         '✅ **Admin Morgan has approved your leave request!** All 5 sessions are now fully covered.',
     },
     // Final summary
     {
-      delay: 9400,
+      delay: 20400,
       content:
         "🎉 Your **2-day leave is fully confirmed**, Dr. Chen.\n\n📋 Schedule auto-updated\n📩 Patients notified\n🛌 Enjoy your time off!",
     },
     {
-      delay: 10600,
+      delay: 22600,
       content: ({ reason }) => reasonClosing(reason),
     },
   ],
@@ -1007,8 +1011,10 @@ export default function ChatLeaveRequest() {
       // Typing indicator appears ~700ms before each message and hides when
       // the message arrives — during long gaps the dots disappear, so it
       // feels like we're "waiting" for an external event (e.g. a physician
-      // replying) rather than one continuous AI reply.
-      const typingStart = Math.max(0, step.delay - 700);
+      // replying) rather than one continuous AI reply. THINKING_DELAY_MS is
+      // added on top so every message has a visible "thinking" pause.
+      const totalDelay = step.delay + THINKING_DELAY_MS;
+      const typingStart = Math.max(0, totalDelay - 1200);
       setTimeout(() => setTyping(true), typingStart);
 
       setTimeout(() => {
@@ -1027,7 +1033,7 @@ export default function ChatLeaveRequest() {
             actions: step.actions,
           },
         ]);
-      }, step.delay);
+      }, totalDelay);
     });
   };
 
@@ -1115,7 +1121,7 @@ export default function ChatLeaveRequest() {
             timestamp: new Date().toISOString(),
           },
         ]);
-      }, 800);
+      }, 800 + THINKING_DELAY_MS);
       return;
     }
 
