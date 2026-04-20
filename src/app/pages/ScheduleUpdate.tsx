@@ -3,9 +3,7 @@ import { motion } from 'motion/react';
 import {
   CalendarCheck,
   RefreshCw,
-  Filter,
   Lock,
-  User,
   Clock,
   MapPin,
   Users,
@@ -14,7 +12,6 @@ import {
   Wifi,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { physicians } from '../data/mockData';
 import { StatusBadge } from '../components/shared/StatusBadge';
 import { PhysicianAvatar } from '../components/shared/PhysicianAvatar';
 
@@ -29,12 +26,11 @@ const sessionColors: Record<string, string> = {
 };
 
 export default function ScheduleUpdate() {
-  const { sessions, role } = useApp();
+  const { sessions } = useApp();
   const [view, setView] = useState<'list' | 'timeline'>('list');
   const [lastUpdated] = useState('just now');
 
   const todaySessions = sessions.filter(s => s.date === '2026-04-16');
-  const allSessions = sessions;
 
   return (
     <div className="p-5 max-w-5xl mx-auto space-y-5">
@@ -192,7 +188,7 @@ export default function ScheduleUpdate() {
               <span className="text-xs bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Covering</span>
             </div>
             <div className="divide-y divide-emerald-50">
-              {sessions.filter(s => s.date === '2026-04-16' && (s.physicianId === 'dr-johnson' || s.replacementPhysicianId === 'dr-johnson')).map((session, i) => (
+              {sessions.filter(s => s.date === '2026-04-16' && (s.physicianId === 'dr-johnson' || s.replacementPhysicianId === 'dr-johnson')).map((session) => (
                 <div key={session.id} className="flex items-center gap-4 px-5 py-4">
                   <div className={`w-1 h-12 rounded-full ${session.replacementPhysicianId === 'dr-johnson' ? 'bg-emerald-400' : 'bg-blue-400'}`} />
                   <div className="flex-1 min-w-0">

@@ -182,7 +182,6 @@ export default function AutomatedOutreach() {
           const chatStatus = cardStatuses[msg.id];
           const isAccepted = chatStatus === 'accepted';
           const isDeclined = chatStatus === 'declined';
-          const isPending = !chatStatus;
           const isActive = openChatId === msg.id;
 
           return (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   AlertTriangle,
   RefreshCw,
@@ -11,8 +11,6 @@ import {
   Clock,
   Users,
   ArrowRight,
-  Zap,
-  Phone,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { physicians } from '../data/mockData';

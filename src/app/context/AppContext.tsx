@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { Role, Session, SessionStatus, LeaveRequest, Notification, AuditLogEntry, AppState } from '../types';
 import {
   sessions as initialSessions,
@@ -31,7 +31,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [sessions, setSessions] = useState<Session[]>(initialSessions);
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
   const [acceptedBy, setAcceptedBy] = useState<string | null>('dr-johnson');
-  const [flowStep, setFlowStep] = useState(7);
+  const [flowStep] = useState(7);
 
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[]>([initialLeaveRequest]);
   const [auditLog, setAuditLog] = useState<AuditLogEntry[]>(initialAuditLog);
